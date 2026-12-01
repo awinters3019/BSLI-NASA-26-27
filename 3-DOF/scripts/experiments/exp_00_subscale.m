@@ -8,7 +8,7 @@ exp_dir = fileparts(mfilename('fullpath'));  scripts_dir = fileparts(exp_dir);
 addpath(scripts_dir, fullfile(scripts_dir,'functions'));
 
 cfg = config();
-cfg.name = 'exp_00_subscale_grid';
+cfg.name = 'exp_00_subscale_k_cd';
 
 % ---- Files (read by load_data) ----
 cfg.files.thrust = 'J270W-14_ThrustCurve.csv'; % Name of thrust curve to reference
@@ -28,16 +28,16 @@ cfg.params.MOI_end_kgm2   = 1.96;     % kg*m^2, after burn
 
 % Environmental parameters
  cfg.params.T_ground       = 62+459.67;   % degR (first number is deg F)
- cfg.params.P_ground       = 2122;        % psf
+ cfg.params.P_ground       = 2132;        % psf
  cfg.params.envP.wind_mph  = 7;           % mph
  cfg.params.envP.h_ref     = 1043;        % ft (Cedarville)
-% cfg.params.envP.gust_frac = 0.2;        % gust sigma = gust_frac * mean wind
+ cfg.params.envP.gust_frac = 0.25;        % gust sigma = gust_frac * mean wind
 % cfg.params.envP.gust_tau  = 1.5;        % s
  cfg.params.envP.gust_seed = 420;          % random pattern RNG seed (blaze it)
-% cfg.params.envP.wind_shear_law = false;
+ cfg.params.envP.wind_shear_law = true;
 
 % Launch rod parameters
-cfg.params.launch.cant_deg  = 5;        % cant angle (degrees) from 90 deg vertical
+cfg.params.launch.cant_deg  = 0;        % cant angle (degrees) from 90 deg vertical
 cfg.params.launch.cant_sign = +1;       % +1 = tilt into the wind; -1 = with wind
 
 % Rocket geometry parameters
@@ -72,9 +72,7 @@ cfg.mc.n_reps = 3;
 cfg.mc.single_rep_if = [];
 
 cfg.sweep = [
-    sweepVar('envP.wind_shear_law', 'levels', [true false], 'name', 'wind_shear_law')
-    sweepVar('envP.gust_frac', 'levels', [0.1 0.2 0.3], 'name', 'gust_frac')
-    sweepVar('launch.cant_deg','levels',  [5 6.25 7.5 8.75 10], 'name','cant_deg')
+    %sweepVar('r.k_cd',         'range',  [0.9 1.6],            'n',50, 'name','k_cd')
     ];
 
 cfg.mc.mode      = 'grid';

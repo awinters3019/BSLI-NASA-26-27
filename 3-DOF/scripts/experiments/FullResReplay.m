@@ -15,8 +15,8 @@ data_dir = fullfile(parent, 'data');
 addpath(scripts_dir, fullfile(scripts_dir, 'functions'));
 
 studyName = 'exp_00_subscale_grid';     % results/<studyName>/
-dispTitle = "Subscale Launch Sim 11/21/26";   % The title you want displayed in the video
-runID     = 1;                         % run_id from mc_summary.csv
+dispTitle = "Subscale Launch Sim: 11/21/26";   % The title you want displayed in the video
+runID     = 62;                         % run_id from mc_summary.csv
 
 S   = load(fullfile(parent, 'results', studyName, 'mc_profiles.mat'), 'M', 'cfg');
 cfg = S.cfg;

@@ -3,10 +3,10 @@ function rocket_viewer_full(matfile,dispTitle)
 % Overview + True-scale zoomed inset with alpha, CP, forces, wind
 % Benjamin Brobst -- BSLI Simulations, Safety, Testing, & Recovery Team
 %% ---- Settings ----
-EXPORT_VIDEO = false;  OVERWRITE = false;  VIDEO_FPS = 24;  VIDEO_SPEED = 1;
+EXPORT_VIDEO = true;  OVERWRITE = false;  VIDEO_FPS = 24;  VIDEO_SPEED = 2;
 VIEW_HALF = 1.5;   % inset half-width, in rocket lengths
 F_REF     = 50;    % lbf: forces below this look linear, larger are logarithmic
-M_REF      = 10;   % lbf*ft: moments below this look linear, larger are logarithmic
+M_REF      = 10;   % lbf*ft: moments belw this look linear, larger are logarithmic
 ARROW_MAX = 0.8;   % longest force arrow, in rocket lengths
 TICK_STEP = [5 20 20 20 20 10 5];   % grid step [ft] by phase: Pad Boost Coast Drogue MainDelay Main Landed
 % Colors
@@ -52,7 +52,7 @@ lenF = @(f) sign(f) * log1p(abs(f)/F_REF) / log1p(Fmax/F_REF) * ARROW_MAX * Lr; 
 Mz_all = F.M_thr(:) + F.M_aero(:) + F.M_chute(:);   % net applied moment [lbf*ft], nose-up positive
 Mmax   = max([abs(Mz_all); 1]);
 [Yap, ia] = max(alt);  Xap = Xd(ia);  tap = t(ia);  % apogee point
-% Handle logic to decide the color of 
+% Handle logic to decide the color of landing site as function of velocity
 Xland = Xd(end); td_v = F.V(end); td_col = "g"; td_mark = "o";
 if td_v > 20 && td_v < 150, td_col = col_bright_orange; td_mark = "hexagram";
 elseif td_v >= 150, td_col = "r"; td_mark = "hexagram"; end
@@ -138,9 +138,9 @@ if EXPORT_VIDEO, exportVideo(); end
         drogue_cmd = F.drogue_cmd(min(max(round(tt/dt)+1,1),n));
         main_cmd   = F.main_cmd(min(max(round(tt/dt)+1,1),n));
 
-        c  = col_gray;                                  % rocket body: always blue
-        xb = [cos(th); sin(th)];                        % body x (nose) in the (X, altitude) plane
-        zb = [sin(th); -cos(th)];                       % body z = nose rotated 90 deg clockwise
+        c  = col_gray;                % rocket body
+        xb = [cos(th); sin(th)];      % body x (nose) in the (X, altitude) plane
+        zb = [sin(th); -cos(th)];     % body z = nose rotated 90 deg clockwise
 
         % rocket at true scale
         [bx,by] = toWorld(bodyS, bodyW,x0,y0,th,xcg);  set(body,'XData',bx,'YData',by,'FaceColor',c);
