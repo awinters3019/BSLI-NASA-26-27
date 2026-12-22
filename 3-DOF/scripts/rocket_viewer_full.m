@@ -6,7 +6,7 @@ function rocket_viewer_full(matfile,dispTitle)
 EXPORT_VIDEO = true;  OVERWRITE = false;  VIDEO_FPS = 24;  VIDEO_SPEED = 2;
 VIEW_HALF = 1.5;   % inset half-width, in rocket lengths
 F_REF     = 50;    % lbf: forces below this look linear, larger are logarithmic
-M_REF      = 10;   % lbf*ft: moments belw this look linear, larger are logarithmic
+M_REF      = 10;   % lbf*ft: moments below this look linear, larger are logarithmic
 ARROW_MAX = 0.8;   % longest force arrow, in rocket lengths
 TICK_STEP = [5 20 20 20 20 10 5];   % grid step [ft] by phase: Pad Boost Coast Drogue MainDelay Main Landed
 % Colors

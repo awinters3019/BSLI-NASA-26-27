@@ -85,7 +85,7 @@ p.chute.DrogueFail = false; % TRUE: No drogue deployment; FALSE: Drogue will dep
 p.chute.MainFail = false; % TRUE: No main deployment; FALSE: Main will deploy
 p.chute.DrogueDelay = 0; % DEFAULT: 0, drogue right at apogee;  DELAY MODE: 2, deploys on secondary charge (2 seconds after).
 p.chute.MainDelay = 2; % DEFAULT: 2, main deploys 2 seconds after main_alt;
-
+% p.r.MotorGain = 1; % DEFAULT 1, motor burns fully. You can try 0.95 to say "Only 95% of the motor burned".
 
 
 % Save
